@@ -91,6 +91,9 @@ class BivMesh(Mesh):
         self.model_folder = model_folder
         assert self.model_folder.is_dir(), f"{self.model_folder} does not exist"
 
+        # frame number is an extra attribute; can be set anytime
+        self.frame_num = -1
+
         # load the Biventricular template model
         self.subdiv_matrix, vertices, elements, materials = self.load_template_model(self.model_folder)
 
@@ -204,29 +207,32 @@ class BivMesh(Mesh):
 
         Returns:
             A new BivMesh instance initialized with loaded control points.
-            The frame number extracted from the model file.
         """
         # read the control points
         pts = np.loadtxt(model_file, delimiter=',',skiprows=1, usecols=[0,1,2,3]).astype(float)
         if pts.shape != (388, 4):
-            return BivMesh(control_points=np.zeros((0, 3))), -1
+            return BivMesh(control_points=np.zeros((0, 3)))
 
         control_points = pts[:,:3]
         
         frame_num = np.unique(pts[:,3])  # get the frame number from the last column
         assert len(frame_num) == 1, f"Expected a single frame number in {model_file}, but found multiple: {frame_num}"
 
-        return BivMesh(control_points, **kwargs), int(frame_num[0])
-    
-    
+        biv = BivMesh(control_points, **kwargs)
+        biv.frame_num = frame_num
 
-    def to_fitted_model(self, model_file: str | Path, frame_num: int) -> None:
+        return biv
+
+    def to_fitted_model(self, model_file: str | Path, frame_num: int = None) -> None:
         """Write model control points to a fitted model file.
 
         Args:
             model_file: Output file path for the fitted model.
             frame_num: Frame number to write in the output file.
         """
+        if not frame_num:
+            frame_num = self.frame_num
+
         np.savetxt(
             model_file,
             np.c_[self.control_points, frame_num * np.ones(self.control_points.shape[0])],
