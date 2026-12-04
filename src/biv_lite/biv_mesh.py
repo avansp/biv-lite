@@ -172,17 +172,25 @@ class BivMesh(Mesh):
         Loads control points from a comma-separated file (3 columns: x, y, z)
         and initializes a BivMesh object.
 
+        The last column is a frame number, which is ignored when creating the BivMesh, 
+        but can be used to identify the frame number in a BivFrames object.
+
         Args:
             model_file: Path to the fitted model file (see example in tests/fitted_model.txt).
             **kwargs: Additional keyword arguments passed to BivMesh constructor.
 
         Returns:
             A new BivMesh instance initialized with loaded control points.
+            The frame number extracted from the model file.
         """
         # read the control points
-        control_points = np.loadtxt(model_file, delimiter=',',skiprows=1, usecols=[0,1,2]).astype(float)
+        pts = np.loadtxt(model_file, delimiter=',',skiprows=1, usecols=[0,1,2,3]).astype(float)
+        control_points = pts[:,:3]
+        
+        frame_num = np.unique(pts[:,3])  # get the frame number from the last column
+        assert len(frame_num) == 1, f"Expected a single frame number in {model_file}, but found multiple: {frame_num}"
 
-        return BivMesh(control_points, **kwargs)
+        return BivMesh(control_points, **kwargs), int(frame_num[0])
     
     
 

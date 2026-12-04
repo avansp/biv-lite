@@ -77,10 +77,21 @@ class BivFrames(Sequence):
         Raises:
             ValueError: If the frame numbers cannot be extracted or are not in the expected format.
         """
-        bivs = []
+        # read all biv_meshes first before sorting, because we need to get the frame number from the file content
+        tmp_bivs = dict()
+        for input_file in list(Path(folder).glob(pattern)):
+            b, frame_num = BivMesh.from_fitted_model(input_file)
+            b.name = f"frame_{frame_num}"
+            tmp_bivs[frame_num] = b
 
-        for i, input_file in enumerate(sorted(Path(folder).glob(pattern), key=lambda p: int(re.search(frame_str, p.name).groups()[0]))):
-            bivs.append(BivMesh.from_fitted_model(input_file, name=f"frame_{i}"))
+        # create bivs list based on the frame numbers
+        bivs = []
+        for i in range(max(tmp_bivs.keys()) + 1):
+            if i in tmp_bivs:
+                bivs.append(tmp_bivs[i])
+            else:
+                # create an empty BivMesh for missing frames
+                bivs.append(BivMesh(control_points=np.zeros((0, 3)), name=f"frame_{i}"))
 
         # add empty frames if len(bivs) < max_frames
         n = len(bivs)

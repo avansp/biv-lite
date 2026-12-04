@@ -124,4 +124,53 @@ def sample_gcs() -> dict:
         ]
     }
 
+@pytest.fixture(scope="function")
+def sample_folder_complete(tmp_path):
+    """
+    A fixture to create a temporary folder to test the BivFrames.from_folder() function with complete frames.
+    """
+    model_folder = tmp_path / "model_complete"
+    model_folder.mkdir()
+
+    npts = 388
+    patid = 'PATCOMPLETE'
+    nframes = 10
+
+    # create complete frames
+    for frame in range(nframes):
+        frame_file = model_folder / f"{patid}_model_frame_{frame:03d}.txt"
+        pl.from_dict({
+            'x': np.random.rand(npts),
+            'y': np.random.rand(npts),
+            'z': np.random.rand(npts),
+            'Frame': [frame] * npts
+        }).write_csv(frame_file, include_header=True)
+
+    return model_folder
+
+@pytest.fixture(scope="function")
+def sample_folder_incomplete(tmp_path):
+    """
+    A fixture to create a temporary folder to test the BivFrames.from_folder() function with incomplete frames.
+    """
+    model_folder = tmp_path / "model_incomplete"
+    model_folder.mkdir()
+
+    npts = 388
+    patid = 'PATINCOMPLETE'
+    nframes = 10
+
+    # create incomplete frames (missing frame 3 and 7)
+    for frame in range(nframes):
+        if frame in [3, 7]:
+            continue
+        frame_file = model_folder / f"{patid}_model_frame_{frame:03d}.txt"
+        pl.from_dict({
+            'x': np.random.rand(npts),
+            'y': np.random.rand(npts),
+            'z': np.random.rand(npts),
+            'Frame': [frame] * npts
+        }).write_csv(frame_file, include_header=True)
+
+    return model_folder
 
