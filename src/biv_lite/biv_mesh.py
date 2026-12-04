@@ -26,6 +26,29 @@ class Components(IntEnum):
     TRICUSPID_VALVE_CUT = 12
     THRU_WALL = 13
 
+class Surface(IntEnum):
+    LV_ENDOCARDIAL = 0  # LV_ENDOCARDIAL,
+    RV_SEPTUM = 1  # RV septum,
+    RV_FREEWALL = 2  # RV free wall,
+    EPICARDIAL = 3  # epicardium,
+    MITRAL_VALVE = 4  # mitral valve,
+    AORTA_VALVE = 5  # aorta,
+    TRICUSPID_VALVE = 6  # tricuspid,
+    PULMONARY_VALVE = 7  # pulmonary valve,
+    RV_INSERT = 8  # RV insert.
+    APEX = 9
+
+# surface start & end indices
+SURFACE_START_END = {
+    Surface.LV_ENDOCARDIAL: [0, 3071],
+    Surface.RV_SEPTUM: [3072, 4479],
+    Surface.RV_FREEWALL: [4480, 6751],
+    Surface.EPICARDIAL: [6752, 11615],
+    Surface.MITRAL_VALVE: [11616, 11663],
+    Surface.AORTA_VALVE: [11664, 11687],
+    Surface.TRICUSPID_VALVE: [11688, 11727],
+    Surface.PULMONARY_VALVE: [11728, 11759]
+}
 
 class BivMesh(Mesh):
     """Handle biventricular cardiac mesh models.
@@ -185,6 +208,9 @@ class BivMesh(Mesh):
         """
         # read the control points
         pts = np.loadtxt(model_file, delimiter=',',skiprows=1, usecols=[0,1,2,3]).astype(float)
+        if pts.shape != (388, 4):
+            return BivMesh(control_points=np.zeros((0, 3))), -1
+
         control_points = pts[:,:3]
         
         frame_num = np.unique(pts[:,3])  # get the frame number from the last column
