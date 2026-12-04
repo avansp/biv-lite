@@ -81,8 +81,14 @@ class BivFrames(Sequence):
         tmp_bivs = dict()
         for input_file in list(Path(folder).glob(pattern)):
             b, frame_num = BivMesh.from_fitted_model(input_file)
+            if b.is_empty() or frame_num<0:
+                continue
+
             b.name = f"frame_{frame_num}"
             tmp_bivs[frame_num] = b
+
+        if len(tmp_bivs) == 0:
+            return BivFrames([])
 
         # create bivs list based on the frame numbers
         bivs = []
