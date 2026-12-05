@@ -53,3 +53,7 @@
 ## v0.3.0 (30/03/2026)
 
 * Replaced pandas to polars due to pandas' heavy dependencies to numpy
+
+## v0.3.1 (04/10/2026)
+
+* Added HTML plotly functionality

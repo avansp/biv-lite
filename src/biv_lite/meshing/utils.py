@@ -58,6 +58,8 @@ def sort_consecutive_points(C):
 
     return out_idx.tolist(), out_pts
 
+
+
 def generate_2Delipse_by_vectors(t, center, radii, rotation=None):
     """ This function generates points on elipse
         Input:
