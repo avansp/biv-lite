@@ -1,0 +1,316 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>biv_lite.meshing.utils &mdash; biv-lite 0.2.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6ffd866b"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="biv_lite.meshing.vis" href="biv_lite.meshing.vis.html" />
+    <link rel="prev" title="biv_lite.meshing.spike_detector" href="biv_lite.meshing.spike_detector.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            biv-lite
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../modules.html">Modules Overview</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="biv_lite.html">biv_lite</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.app.html">biv_lite.app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.biv_frames.html">biv_lite.biv_frames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.biv_mesh.html">biv_lite.biv_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.biv_parametric.html">biv_lite.biv_parametric</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="biv_lite.meshing.html">biv_lite.meshing</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.GPDataSet.html">biv_lite.meshing.GPDataSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.Slice.html">biv_lite.meshing.Slice</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.biv_enums.html">biv_lite.meshing.biv_enums</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.biv_motion_ui.html">biv_lite.meshing.biv_motion_ui</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.geometric_tools.html">biv_lite.meshing.geometric_tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.imputation.html">biv_lite.meshing.imputation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.mesh.html">biv_lite.meshing.mesh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.spike_detector.html">biv_lite.meshing.spike_detector</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">biv_lite.meshing.utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.vis.html">biv_lite.meshing.vis</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_mesh.html">BivMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_frames.html">BivFrames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_parametric.html">BivParametric</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_motion_ui.html">BivMotionUI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Additional Resources</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/avansp/biv-lite">GitHub Repository</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/avansp/biv-lite/issues">Issue Tracker</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">biv-lite</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../modules.html">Modules Overview</a></li>
+          <li class="breadcrumb-item"><a href="biv_lite.html">biv_lite</a></li>
+          <li class="breadcrumb-item"><a href="biv_lite.meshing.html">biv_lite.meshing</a></li>
+      <li class="breadcrumb-item active">biv_lite.meshing.utils</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/biv_lite.meshing.utils.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-biv_lite.meshing.utils">
+<span id="biv-lite-meshing-utils"></span><h1>biv_lite.meshing.utils<a class="headerlink" href="#module-biv_lite.meshing.utils" title="Link to this heading"></a></h1>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.LineIntersection" title="biv_lite.meshing.utils.LineIntersection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LineIntersection</span></code></a>(ImagePositionPatient, ...)</p></td>
+<td><p>Find the intersection between line P0-P1 with the MRI image. Input:     P0 and P1 are both single vector of 3D coordinate points. Output:     P is the intersection point (if any, see below) on the image plane. P in 3D coordinate. Use M.PatientToImage for converting it into 2D coordinate.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.apply_affine_to_points" title="biv_lite.meshing.utils.apply_affine_to_points"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply_affine_to_points</span></code></a>(affine_matrix, ...)</p></td>
+<td><p>apply affine matrix to 3D points, only in-plane transformation is considered input:     affine_matrix : 4x4 matrix describing the affine                     transformation     points_array: nx3 array with points coordinates output:     y_points_array: nx2 array with points coordinate in the new     position</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.fit_circle_2d" title="biv_lite.meshing.utils.fit_circle_2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_circle_2d</span></code></a>(x, y[, w])</p></td>
+<td><p>This function fits a circle to a set of 2D points Input:     [x,y]: 2D points coordinates     w: weights for points (optional) Output:     [xc,yc]: center of the fitted circle     r: radius of the fitted circle</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.flip_elements" title="biv_lite.meshing.utils.flip_elements"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flip_elements</span></code></a>(mesh, material_id)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.generate_2Delipse_by_vectors" title="biv_lite.meshing.utils.generate_2Delipse_by_vectors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_2Delipse_by_vectors</span></code></a>(t, center, radii)</p></td>
+<td><p>This function generates points on elipse Input:     t: point's angle on the circle     v: small axis vector     u: large axis vector     r: radii, if scalar estimates an cirle     C: center of the elipse Output:     P_circle: points on ellipse/circle if r is scalar</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.perinterp" title="biv_lite.meshing.utils.perinterp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">perinterp</span></code></a>(x, y[, k])</p></td>
+<td><p>Periodic 1D interpolation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.register_group_points_translation_only" title="biv_lite.meshing.utils.register_group_points_translation_only"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register_group_points_translation_only</span></code></a>(...)</p></td>
+<td><p>compute the optimal translation between two sets of grouped points each group for the source points will be projected into the corresponding group from target points input:     source_points = array of nx2 arrays with points coordinates, moving                     points     target_points = array of nx2 arrays with points coordinates,                     fixed points output: 2D translation vector</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.rodrigues_rot" title="biv_lite.meshing.utils.rodrigues_rot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rodrigues_rot</span></code></a>(P, n0, n1)</p></td>
+<td><p>This function rotates data based on a starting and ending vector. Rodrigues rotation is used to project 3D points onto a fitting plane and get their 2D X-Y coords in the coord system of the plane Input:     P: 3D points     n0: plane normal     n1: normal of the new XY coordinates system Output:     P_rot: rotated points.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#biv_lite.meshing.utils.sort_consecutive_points" title="biv_lite.meshing.utils.sort_consecutive_points"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sort_consecutive_points</span></code></a>(C)</p></td>
+<td><p>Greedy nearest-neighbor ordering starting from point 0.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.flip_elements">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">flip_elements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">material_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#flip_elements"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.flip_elements" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.perinterp">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">perinterp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#perinterp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.perinterp" title="Link to this definition"></a></dt>
+<dd><p>Periodic 1D interpolation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – x samples as 1D array</p></li>
+<li><p><strong>y</strong> – y samples as 1D array</p></li>
+<li><p><strong>k</strong> – number of samples to be replicated beginning &amp; end</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a function</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.sort_consecutive_points">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">sort_consecutive_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">C</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#sort_consecutive_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.sort_consecutive_points" title="Link to this definition"></a></dt>
+<dd><p>Greedy nearest-neighbor ordering starting from point 0.
+Returns (indices, points_in_order).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.generate_2Delipse_by_vectors">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">generate_2Delipse_by_vectors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radii</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#generate_2Delipse_by_vectors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.generate_2Delipse_by_vectors" title="Link to this definition"></a></dt>
+<dd><p>This function generates points on elipse
+Input:</p>
+<blockquote>
+<div><p>t: point’s angle on the circle
+v: small axis vector
+u: large axis vector
+r: radii, if scalar estimates an cirle
+C: center of the elipse</p>
+</div></blockquote>
+<dl class="simple">
+<dt>Output:</dt><dd><p>P_circle: points on ellipse/circle if r is scalar</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.rodrigues_rot">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">rodrigues_rot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#rodrigues_rot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.rodrigues_rot" title="Link to this definition"></a></dt>
+<dd><p>This function rotates data based on a starting and ending vector. Rodrigues rotation is used
+to project 3D points onto a fitting plane and get their 2D X-Y coords in the coord system of the plane
+Input:</p>
+<blockquote>
+<div><p>P: 3D points
+n0: plane normal
+n1: normal of the new XY coordinates system</p>
+</div></blockquote>
+<dl class="simple">
+<dt>Output:</dt><dd><p>P_rot: rotated points</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.fit_circle_2d">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">fit_circle_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#fit_circle_2d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.fit_circle_2d" title="Link to this definition"></a></dt>
+<dd><p>This function fits a circle to a set of 2D points
+Input:</p>
+<blockquote>
+<div><p>[x,y]: 2D points coordinates
+w: weights for points (optional)</p>
+</div></blockquote>
+<dl class="simple">
+<dt>Output:</dt><dd><p>[xc,yc]: center of the fitted circle
+r: radius of the fitted circle</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.apply_affine_to_points">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">apply_affine_to_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">affine_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_array</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#apply_affine_to_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.apply_affine_to_points" title="Link to this definition"></a></dt>
+<dd><p>apply affine matrix to 3D points, only in-plane transformation is considered
+input:</p>
+<blockquote>
+<div><dl class="simple">
+<dt>affine_matrix<span class="classifier">4x4 matrix describing the affine</span></dt><dd><p>transformation</p>
+</dd>
+</dl>
+<p>points_array: nx3 array with points coordinates</p>
+</div></blockquote>
+<dl class="simple">
+<dt>output:</dt><dd><p>y_points_array: nx2 array with points coordinate in the new
+position</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.register_group_points_translation_only">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">register_group_points_translation_only</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#register_group_points_translation_only"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.register_group_points_translation_only" title="Link to this definition"></a></dt>
+<dd><p>compute the optimal translation between two sets of grouped points
+each group for the source points will be projected into the corresponding
+group from target points
+input:</p>
+<blockquote>
+<div><dl class="simple">
+<dt>source_points = array of nx2 arrays with points coordinates, moving</dt><dd><p>points</p>
+</dd>
+<dt>target_points = array of nx2 arrays with points coordinates,</dt><dd><p>fixed points</p>
+</dd>
+</dl>
+</div></blockquote>
+<p>output: 2D translation vector</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="biv_lite.meshing.utils.LineIntersection">
+<span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.utils.</span></span><span class="sig-name descname"><span class="pre">LineIntersection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ImagePositionPatient</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ImageOrientationPatient</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/utils.html#LineIntersection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.utils.LineIntersection" title="Link to this definition"></a></dt>
+<dd><p>Find the intersection between line P0-P1 with the MRI image.
+Input:</p>
+<blockquote>
+<div><p>P0 and P1 are both single vector of 3D coordinate points.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>Output:</dt><dd><p>P is the intersection point (if any, see below) on the image plane.
+P in 3D coordinate. Use M.PatientToImage for converting it into 2D coordinate.</p>
+</dd>
+</dl>
+<p>P will return empty if M is empty.
+P will also return empty if P0-P1 line is parallel with the image plane M.
+Adpted from Avan Suinesiaputra</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="biv_lite.meshing.spike_detector.html" class="btn btn-neutral float-left" title="biv_lite.meshing.spike_detector" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="biv_lite.meshing.vis.html" class="btn btn-neutral float-right" title="biv_lite.meshing.vis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

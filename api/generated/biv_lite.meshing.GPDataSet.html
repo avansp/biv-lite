@@ -1,0 +1,502 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>biv_lite.meshing.GPDataSet &mdash; biv-lite 0.2.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6ffd866b"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="biv_lite.meshing.Slice" href="biv_lite.meshing.Slice.html" />
+    <link rel="prev" title="biv_lite.meshing" href="biv_lite.meshing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            biv-lite
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../modules.html">Modules Overview</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="biv_lite.html">biv_lite</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.app.html">biv_lite.app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.biv_frames.html">biv_lite.biv_frames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.biv_mesh.html">biv_lite.biv_mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="biv_lite.biv_parametric.html">biv_lite.biv_parametric</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="biv_lite.meshing.html">biv_lite.meshing</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">biv_lite.meshing.GPDataSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.Slice.html">biv_lite.meshing.Slice</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.biv_enums.html">biv_lite.meshing.biv_enums</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.biv_motion_ui.html">biv_lite.meshing.biv_motion_ui</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.geometric_tools.html">biv_lite.meshing.geometric_tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.imputation.html">biv_lite.meshing.imputation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.mesh.html">biv_lite.meshing.mesh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.spike_detector.html">biv_lite.meshing.spike_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.utils.html">biv_lite.meshing.utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="biv_lite.meshing.vis.html">biv_lite.meshing.vis</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_mesh.html">BivMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_frames.html">BivFrames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_parametric.html">BivParametric</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../biv_motion_ui.html">BivMotionUI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Additional Resources</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/avansp/biv-lite">GitHub Repository</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/avansp/biv-lite/issues">Issue Tracker</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">biv-lite</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../modules.html">Modules Overview</a></li>
+          <li class="breadcrumb-item"><a href="biv_lite.html">biv_lite</a></li>
+          <li class="breadcrumb-item"><a href="biv_lite.meshing.html">biv_lite.meshing</a></li>
+      <li class="breadcrumb-item active">biv_lite.meshing.GPDataSet</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/biv_lite.meshing.GPDataSet.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-biv_lite.meshing.GPDataSet">
+<span id="biv-lite-meshing-gpdataset"></span><h1>biv_lite.meshing.GPDataSet<a class="headerlink" href="#module-biv_lite.meshing.GPDataSet" title="Link to this heading"></a></h1>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#biv_lite.meshing.GPDataSet.GPDataSet" title="biv_lite.meshing.GPDataSet.GPDataSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GPDataSet</span></code></a>([contour_filename, ...])</p></td>
+<td><p>This class reads a dataset.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">biv_lite.meshing.GPDataSet.</span></span><span class="sig-name descname"><span class="pre">GPDataSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">contour_filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata_filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>This class reads a dataset. A DataSet object has the following properties:</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.case">
+<span class="sig-name descname"><span class="pre">case</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.case" title="Link to this definition"></a></dt>
+<dd><p>case name</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.mitral_centroid">
+<span class="sig-name descname"><span class="pre">mitral_centroid</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.mitral_centroid" title="Link to this definition"></a></dt>
+<dd><p>centroid of the 3D contour points labelled as mitral valve</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.tricuspid_centroid">
+<span class="sig-name descname"><span class="pre">tricuspid_centroid</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.tricuspid_centroid" title="Link to this definition"></a></dt>
+<dd><p>centroid of the 3D contour points labelled as tricuspid valve</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.aorta_centroid">
+<span class="sig-name descname"><span class="pre">aorta_centroid</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.aorta_centroid" title="Link to this definition"></a></dt>
+<dd><p>centroid of the 3D contour points labelled as aortic valve</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.pulmonary_centroid">
+<span class="sig-name descname"><span class="pre">pulmonary_centroid</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.pulmonary_centroid" title="Link to this definition"></a></dt>
+<dd><p>centroid of the 3D contour points labelled as pulmonic valve</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.number_of_slice">
+<span class="sig-name descname"><span class="pre">number_of_slice</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.number_of_slice" title="Link to this definition"></a></dt>
+<dd><p>number of 2D slices</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.number_of_time_frame">
+<span class="sig-name descname"><span class="pre">number_of_time_frame</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.number_of_time_frame" title="Link to this definition"></a></dt>
+<dd><p>number of time frames</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.points_coordinates">
+<span class="sig-name descname"><span class="pre">points_coordinates</span></span><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.points_coordinates" title="Link to this definition"></a></dt>
+<dd><p>3D coordinates of the contour points</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">contour_filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata_filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.__init__" title="Link to this definition"></a></dt>
+<dd><p>Return a DataSet object. Each point of this dataset is characterized by
+its 3D coordinates ([Evenly_spaced_points[:,0],Evenly_spaced_points[:,1],
+Evenly_spaced_points[:,2]]), the slice it belongs to (slice_number) and the surface
+its belongs to (ContourType)</p>
+<blockquote>
+<div><dl>
+<dt>Input:</dt><dd><dl class="simple">
+<dt>filename: filename is the file containing the 3D contour points coordinates,</dt><dd><p>labels and time frame (see example GPfile.txt).</p>
+</dd>
+<dt>filenameInfo: filename is the file containing dicom info</dt><dd><p>(see example SliceInfoFile.txt).</p>
+</dd>
+</dl>
+<p>case: case number
+frame_num: time frame #</p>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.read_contour_file">
+<span class="sig-name descname"><span class="pre">read_contour_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.read_contour_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.read_contour_file" title="Link to this definition"></a></dt>
+<dd><p>add  by A. Mira 02/2020</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.sample_contours">
+<span class="sig-name descname"><span class="pre">sample_contours</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contour_types</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.sample_contours"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.sample_contours" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.initialize_landmarks">
+<span class="sig-name descname"><span class="pre">initialize_landmarks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.initialize_landmarks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.initialize_landmarks" title="Link to this definition"></a></dt>
+<dd><p>add by A.Mira on 01/2020</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.convert_contour_types">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">convert_contour_types</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">contours</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.convert_contour_types"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.convert_contour_types" title="Link to this definition"></a></dt>
+<dd><p>add by A.Mira on 01/2020</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.create_rv_epicardium">
+<span class="sig-name descname"><span class="pre">create_rv_epicardium</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rv_thickness</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.create_rv_epicardium"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.create_rv_epicardium" title="Link to this definition"></a></dt>
+<dd><p>This function generates phantom points for the RV epicardium.
+Epicardium of the RV free wall was not manually contoured in our dataset,</p>
+<blockquote>
+<div><p>but it is better to have them when customizing the surface mesh.</p>
+</div></blockquote>
+<p>RV epicardial phantom points are estimated by extending the RV endocardium
+contour points by a fixed distance (3mm from the literature).
+If your dataset contains RV epicardial point, you can comment this function
+Input:</p>
+<blockquote>
+<div><p>rv_thickness : thickness of the wall to be created</p>
+</div></blockquote>
+<dl class="simple">
+<dt>Output:</dt><dd><p>rv_epi: RV epicardial phantom points</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.read_dicom_metadata">
+<span class="sig-name descname"><span class="pre">read_dicom_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.read_dicom_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.read_dicom_metadata" title="Link to this definition"></a></dt>
+<dd><p>This function reads the ‘name’ file containing dicom info
+(see example SliceInfo.txt).
+Input:</p>
+<blockquote>
+<div><p>name: file_name</p>
+</div></blockquote>
+<dl>
+<dt>Output:</dt><dd><p>ImagePositionPatient: ImagePositionPatient attribute (x, y, and z coordinates of
+the upper left hand corner of the image)
+ImageOrientationPatient: ImageOrientationPatient attribute (specifies the direction</p>
+<blockquote>
+<div><p>cosines of the first row and the first column with respect to the patient)</p>
+</div></blockquote>
+<p>slice_num: slice #
+PixelSpacing: distance between the center of each pixel</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.add_data_points">
+<span class="sig-name descname"><span class="pre">add_data_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contour_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.add_data_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.add_data_points" title="Link to this definition"></a></dt>
+<dd><p>add new contour points to a data set
+input:</p>
+<blockquote>
+<div><p>points: nx3 array with points coordinates
+contour_type: n list with the contour type for each point
+slice_number: n list with the slice number for each point</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.remove_data_points">
+<span class="sig-name descname"><span class="pre">remove_data_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points_index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.remove_data_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.remove_data_points" title="Link to this definition"></a></dt>
+<dd><p>remove contour points from a data set
+input:</p>
+<blockquote>
+<div><p>points_index: list of indices of the points to be removed</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.create_valve_phantom_points">
+<span class="sig-name descname"><span class="pre">create_valve_phantom_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contour_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.create_valve_phantom_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.create_valve_phantom_points" title="Link to this definition"></a></dt>
+<dd><p>This function creates mitral phantom points by fitting a circle to the mitral points
+from the DataSet</p>
+<blockquote>
+<div><dl class="simple">
+<dt>Input:</dt><dd><p>n: number of phantom points we want to create</p>
+</dd>
+<dt>Output:</dt><dd><p>P_fitcircle: phantom points</p>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.sinclair_slice_shifting">
+<span class="sig-name descname"><span class="pre">sinclair_slice_shifting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">my_logger</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fix_lax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.sinclair_slice_shifting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.sinclair_slice_shifting" title="Link to this definition"></a></dt>
+<dd><p>This method does a breath-hold misregistration correction be default for both LAX
+and SAX using Sinclair, Matthew, et al. “Fully automated segmentation-based
+respiratory motion correction of multiplanar cardiac magnetic resonance images
+for large-scale datasets.” International Conference on Medical Image Computing
+and Computer-Assisted Intervention. Springer, Cham, 2017. Briefly, this
+method iteratively registers each slice to its intersection with the other slices,</p>
+<blockquote>
+<div><p>which are kept fixed.</p>
+</div></blockquote>
+<p>This is performed at ED only. Translations from ED are applied to the others.
+Rotations and out-of-plane
+displacements were assumed to be negligible relative to the slice thickness.
+If one need to correct the shift for the SAX axis only, set fix_LAX to True
+Input:</p>
+<blockquote>
+<div><p>fix_LAX: bool, true if one need to keep LAX contours fixed.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>Output:</dt><dd><p>2D translations needed (N*2, where N is the number of slices).
+3D position of the translation (Nx3, where N is the number of slice)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.get_unintersected_slices_fast">
+<span class="sig-name descname"><span class="pre">get_unintersected_slices_fast</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.get_unintersected_slices_fast"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.get_unintersected_slices_fast" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.get_slice_intersection_points">
+<span class="sig-name descname"><span class="pre">get_slice_intersection_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">contour</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_number</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.get_slice_intersection_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.get_slice_intersection_points" title="Link to this definition"></a></dt>
+<dd><p>return intersection points of the contour of  “#slice_number”
+with the contours from  any  other slice in the stack. There the
+points of a slice are assumed to be ordered also in slice position is considered !!</p>
+<blockquote>
+<div><dl class="simple">
+<dt>input:</dt><dd><p>slice_number : slice index to compute the intersections</p>
+</dd>
+<dt>output: nx2 array- coordinates of the intersection points,</dt><dd><p>empty array if none</p>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.get_affine_matrix_from_metadata">
+<span class="sig-name descname"><span class="pre">get_affine_matrix_from_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slice_num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.get_affine_matrix_from_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.get_affine_matrix_from_metadata" title="Link to this definition"></a></dt>
+<dd><p>This function calculates affine matrix describing the slice
+position in the space coordinate system, given slice number.</p>
+<blockquote>
+<div><dl class="simple">
+<dt>Input:</dt><dd><p>slice_num: slice #</p>
+</dd>
+<dt>Output:</dt><dd><p>T: affine matrix</p>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.apply_slice_shift_fast">
+<span class="sig-name descname"><span class="pre">apply_slice_shift_fast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slices_translation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_uids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.apply_slice_shift_fast"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.apply_slice_shift_fast" title="Link to this definition"></a></dt>
+<dd><p>Apply 2D per-slice translations (breath-hold correction) to self.points_coordinates.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.apply_slice_shift">
+<span class="sig-name descname"><span class="pre">apply_slice_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slices_translation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_uids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.apply_slice_shift"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.apply_slice_shift" title="Link to this definition"></a></dt>
+<dd><p>This function applies 2D translations from breath-hold
+misregistration correction to the DataSet .</p>
+<blockquote>
+<div><dl class="simple">
+<dt>Input:</dt><dd><dl class="simple">
+<dt>translation: list of translations to apply at each corresponding</dt><dd><p>slice (output from LVLAXSAXSliceShifting)</p>
+</dd>
+<dt>slice_uids: list of slice uid to apply translation,</dt><dd><p>if slices are specified the slice idex should coincide
+with translation index</p>
+</dd>
+</dl>
+</dd>
+<dt>Output:</dt><dd><p>None. The Dataset ‘self.DataSet’ is translated in the function itself.</p>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.combined_slice_shifting">
+<span class="sig-name descname"><span class="pre">combined_slice_shifting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fix_LA</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.combined_slice_shifting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.combined_slice_shifting" title="Link to this definition"></a></dt>
+<dd><p>This method does a breath-hold misregistration correction for both LAX
+and SAX using  a combined version of Sinclair method and the stiff model method.
+Briefly, this  method iteratively registers each slice to its intersection with</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>the other slices which are kept fixed</p></li>
+<li><p>the centroid computed using the slice endocardial contour</p></li>
+</ol>
+<blockquote>
+<div><p>with the centroid computed using the intersection points between the slice
+an the model</p>
+</div></blockquote>
+</div></blockquote>
+<dl class="simple">
+<dt>Input:</dt><dd><p>model :  motel to be used as reference for shift</p>
+</dd>
+<dt>Output:</dt><dd><p>translation : in plane translation (2D list) odf each slice.
+position: slice position (3D list)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.get_slice_shift_combined">
+<span class="sig-name descname"><span class="pre">get_slice_shift_combined</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slice_number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fix_LA</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.get_slice_shift_combined"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.get_slice_shift_combined" title="Link to this definition"></a></dt>
+<dd><p>computes translation of slice #slice_number minimizing the
+distance between
+1. it’s corresponding contour points  and the
+intersection points of the slice plane with the contours from
+any other slice of the stuck
+2. in-slice centroid of the endocardial contour and
+the centroid of the
+input:</p>
+<blockquote>
+<div><p>slice_number : slice number to compute the translation for
+model :  reference model</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><dl class="simple">
+<dt>2D translation vector, empty array if no intersection points</dt><dd><p>have been found</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>t</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.get_frame_num">
+<span class="sig-name descname"><span class="pre">get_frame_num</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.get_frame_num"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.get_frame_num" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.write_gpfile">
+<span class="sig-name descname"><span class="pre">write_gpfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.write_gpfile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.write_gpfile" title="Link to this definition"></a></dt>
+<dd><p>Author: Laura Dal Toso
+Date: 22/07/2022
+—————————–
+Write GPFiles from GPDataset structures that contain 1 frame.
+Input:
+- file_name = name of the output GPFile
+- time_frame to write</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="biv_lite.meshing.GPDataSet.GPDataSet.write_sliceinfofile">
+<span class="sig-name descname"><span class="pre">write_sliceinfofile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/biv_lite/meshing/GPDataSet.html#GPDataSet.write_sliceinfofile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#biv_lite.meshing.GPDataSet.GPDataSet.write_sliceinfofile" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="biv_lite.meshing.html" class="btn btn-neutral float-left" title="biv_lite.meshing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="biv_lite.meshing.Slice.html" class="btn btn-neutral float-right" title="biv_lite.meshing.Slice" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+biv\_lite.meshing.GPDataSet
+===========================
+
+.. automodule:: biv_lite.meshing.GPDataSet
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      GPDataSet
+   

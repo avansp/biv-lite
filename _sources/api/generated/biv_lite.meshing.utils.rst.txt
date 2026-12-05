@@ -1,0 +1,20 @@
+biv\_lite.meshing.utils
+=======================
+
+.. automodule:: biv_lite.meshing.utils
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      LineIntersection
+      apply_affine_to_points
+      fit_circle_2d
+      flip_elements
+      generate_2Delipse_by_vectors
+      perinterp
+      register_group_points_translation_only
+      rodrigues_rot
+      sort_consecutive_points
+   

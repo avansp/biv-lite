@@ -1,0 +1,397 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>biv_lite.meshing.utils &mdash; biv-lite 0.2.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            biv-lite
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick Start</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">Modules Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/biv_mesh.html">BivMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/biv_frames.html">BivFrames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/biv_parametric.html">BivParametric</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/biv_motion_ui.html">BivMotionUI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Additional Resources</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/avansp/biv-lite">GitHub Repository</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/avansp/biv-lite/issues">Issue Tracker</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">biv-lite</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">biv_lite.meshing.utils</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for biv_lite.meshing.utils</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_splrep</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">cKDTree</span>
+
+
+<div class="viewcode-block" id="flip_elements">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.flip_elements">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">flip_elements</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">material_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="n">mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">mesh</span><span class="o">.</span><span class="n">materials</span> <span class="o">==</span> <span class="n">material_id</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">mesh</span><span class="o">.</span><span class="n">materials</span> <span class="o">==</span> <span class="n">material_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+                  <span class="n">mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">mesh</span><span class="o">.</span><span class="n">materials</span> <span class="o">==</span> <span class="n">material_id</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                  <span class="n">mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">mesh</span><span class="o">.</span><span class="n">materials</span> <span class="o">==</span> <span class="n">material_id</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">mesh</span></div>
+
+
+<div class="viewcode-block" id="perinterp">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.perinterp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">perinterp</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Periodic 1D interpolation.</span>
+
+<span class="sd">    :param x: x samples as 1D array</span>
+<span class="sd">    :param y: y samples as 1D array</span>
+<span class="sd">    :param k: number of samples to be replicated beginning &amp; end</span>
+
+<span class="sd">    :return: a function</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># append the first k-sample to the end and last k-sample to the beginning</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concat</span><span class="p">((</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="n">k</span><span class="p">:]</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">x</span><span class="p">[:</span><span class="n">k</span><span class="p">]))</span>
+    <span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concat</span><span class="p">((</span><span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="n">k</span><span class="p">:],</span> <span class="n">y</span><span class="p">,</span> <span class="n">y</span><span class="p">[:</span><span class="n">k</span><span class="p">]))</span>
+
+    <span class="c1"># return the interpolation function</span>
+    <span class="k">return</span> <span class="n">make_splrep</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="sort_consecutive_points">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.sort_consecutive_points">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sort_consecutive_points</span><span class="p">(</span><span class="n">C</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Greedy nearest-neighbor ordering starting from point 0.</span>
+<span class="sd">       Returns (indices, points_in_order)."""</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">out_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">out_pts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+    <span class="n">visited</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+
+    <span class="n">cur</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">out_idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">cur</span>
+    <span class="n">out_pts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">cur</span><span class="p">]</span>
+    <span class="n">visited</span><span class="p">[</span><span class="n">cur</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">unvis</span> <span class="o">=</span> <span class="o">~</span><span class="n">visited</span>
+        <span class="c1"># distances from current to all unvisited</span>
+        <span class="n">diff</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">unvis</span><span class="p">]</span> <span class="o">-</span> <span class="n">C</span><span class="p">[</span><span class="n">cur</span><span class="p">]</span>
+        <span class="n">i_local</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">((</span><span class="n">diff</span> <span class="o">*</span> <span class="n">diff</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="c1"># map local argmin back to global index</span>
+        <span class="n">cur</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">unvis</span><span class="p">)[</span><span class="n">i_local</span><span class="p">]</span>
+        <span class="n">out_idx</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">cur</span>
+        <span class="n">out_pts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">cur</span><span class="p">]</span>
+        <span class="n">visited</span><span class="p">[</span><span class="n">cur</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">return</span> <span class="n">out_idx</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">out_pts</span></div>
+
+
+
+
+<div class="viewcode-block" id="generate_2Delipse_by_vectors">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.generate_2Delipse_by_vectors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_2Delipse_by_vectors</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">radii</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" This function generates points on elipse</span>
+<span class="sd">        Input:</span>
+<span class="sd">            t: point's angle on the circle</span>
+<span class="sd">            v: small axis vector</span>
+<span class="sd">            u: large axis vector</span>
+<span class="sd">            r: radii, if scalar estimates an cirle</span>
+<span class="sd">            C: center of the elipse</span>
+<span class="sd">        Output:</span>
+<span class="sd">            P_circle: points on ellipse/circle if r is scalar</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">radii</span><span class="p">):</span>
+        <span class="n">radii</span> <span class="o">=</span> <span class="p">[</span><span class="n">radii</span><span class="p">,</span> <span class="n">radii</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">rotation</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">rotation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">radii</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">radii</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+        <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">([</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">rotation</span><span class="p">)</span> <span class="o">+</span> <span class="n">center</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">])</span><span class="o">.</span><span class="n">T</span></div>
+
+
+
+<div class="viewcode-block" id="rodrigues_rot">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.rodrigues_rot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rodrigues_rot</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n0</span><span class="p">,</span> <span class="n">n1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" This function rotates data based on a starting and ending vector. Rodrigues rotation is used</span>
+<span class="sd">        to project 3D points onto a fitting plane and get their 2D X-Y coords in the coord system of the plane</span>
+<span class="sd">        Input:</span>
+<span class="sd">            P: 3D points</span>
+<span class="sd">            n0: plane normal</span>
+<span class="sd">            n1: normal of the new XY coordinates system</span>
+<span class="sd">        Output:</span>
+<span class="sd">            P_rot: rotated points</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># If P is only 1d np.array (coords of single point), fix it to be matrix</span>
+    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">P</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+
+    <span class="c1"># Get vector of rotation k and angle theta</span>
+    <span class="n">n0</span> <span class="o">=</span> <span class="n">n0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">n0</span><span class="p">)</span>
+    <span class="n">n1</span> <span class="o">=</span> <span class="n">n1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">n1</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">n0</span><span class="p">,</span> <span class="n">n1</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">k</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">n0</span><span class="p">,</span> <span class="n">n1</span><span class="p">))</span>
+
+    <span class="c1"># Compute rotated points</span>
+    <span class="n">P_rot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">P</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">P</span><span class="p">)):</span>
+        <span class="n">P_rot</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">P</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">P</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">P</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">P_rot</span></div>
+
+
+<span class="c1"># Auxiliary functions</span>
+<div class="viewcode-block" id="fit_circle_2d">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.fit_circle_2d">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_circle_2d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" This function fits a circle to a set of 2D points</span>
+<span class="sd">        Input:</span>
+<span class="sd">            [x,y]: 2D points coordinates</span>
+<span class="sd">            w: weights for points (optional)</span>
+<span class="sd">        Output:</span>
+<span class="sd">            [xc,yc]: center of the fitted circle</span>
+<span class="sd">            r: radius of the fitted circle</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="n">w</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">))])</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">y</span> <span class="o">**</span> <span class="mi">2</span>
+
+    <span class="c1"># Modify A,b for weighted least squares</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+
+    <span class="c1"># Solve by method of least squares</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="c1"># Get circle parameters from solution c</span>
+    <span class="n">xc</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">yc</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">center</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">xc</span><span class="p">,</span> <span class="n">yc</span><span class="p">])</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">xc</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">yc</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">center</span><span class="p">,</span> <span class="n">r</span></div>
+
+
+
+<div class="viewcode-block" id="apply_affine_to_points">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.apply_affine_to_points">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_affine_to_points</span><span class="p">(</span><span class="n">affine_matrix</span><span class="p">,</span> <span class="n">points_array</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" apply affine matrix to 3D points, only in-plane transformation is considered</span>
+<span class="sd">        input:</span>
+<span class="sd">            affine_matrix : 4x4 matrix describing the affine</span>
+<span class="sd">                            transformation</span>
+<span class="sd">            points_array: nx3 array with points coordinates</span>
+<span class="sd">        output:</span>
+<span class="sd">            y_points_array: nx2 array with points coordinate in the new</span>
+<span class="sd">            position</span>
+<span class="sd">     """</span>
+    <span class="n">points_array_4D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">points_array</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">points_array_4D</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">points_array</span>
+    <span class="n">t_points_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">points_array_4D</span><span class="p">,</span> <span class="n">affine_matrix</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">t_points_array</span> <span class="o">=</span> <span class="n">t_points_array</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">t_points_array</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">t_points_array</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">t_points_array</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">])))</span><span class="o">.</span><span class="n">T</span>
+
+    <span class="k">return</span> <span class="n">t_points_array</span></div>
+
+
+<div class="viewcode-block" id="register_group_points_translation_only">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.register_group_points_translation_only">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">register_group_points_translation_only</span><span class="p">(</span><span class="n">source_points</span><span class="p">,</span> <span class="n">target_points</span><span class="p">,</span> <span class="n">slice_number</span><span class="p">,</span>
+                                           <span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                                           <span class="n">exclude_outliers</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                                           <span class="n">norm</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" compute the optimal translation between two sets of grouped points</span>
+<span class="sd">    each group for the source points will be projected into the corresponding</span>
+<span class="sd">    group from target points</span>
+<span class="sd">    input:</span>
+<span class="sd">        source_points = array of nx2 arrays with points coordinates, moving</span>
+<span class="sd">                        points</span>
+<span class="sd">        target_points = array of nx2 arrays with points coordinates,</span>
+<span class="sd">                        fixed points</span>
+<span class="sd">    output: 2D translation vector</span>
+<span class="sd">    """</span>
+    <span class="c1"># this checks that the number of countours used is the same </span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_points</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_points</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">obj_function</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">nb</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">if</span> <span class="n">norm</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]:</span>
+            <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Register group points: only norm 1 and 2 are '</span>
+                       <span class="s1">'implemented'</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">target</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">target_points</span><span class="p">):</span>
+
+            <span class="c1"># LDT: generate nearest neighbours tree</span>
+            <span class="n">tree</span> <span class="o">=</span> <span class="n">cKDTree</span><span class="p">(</span>
+                <span class="n">target</span><span class="p">)</span>  <span class="c1"># provides an index into a set of k-dimensional points which can be used to rapidly look up the nearest neighbors of any point.</span>
+            <span class="n">new_points</span> <span class="o">=</span> <span class="n">source_points</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+            <span class="c1"># Query the kd-tree for the nearest neighbor, using euclidean distance.</span>
+            <span class="n">d</span><span class="p">,</span> <span class="n">indx</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">new_points</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="c1"># output d is an array of distances to the nearest neighbor</span>
+            <span class="c1"># print('d ', d, ' idx', indx)</span>
+            <span class="k">if</span> <span class="n">exclude_outliers</span><span class="p">:</span>
+                <span class="n">d</span><span class="p">[</span><span class="n">d</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+            <span class="n">nb</span> <span class="o">=</span> <span class="n">nb</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+
+            <span class="c1"># print('nb', nb)</span>
+            <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">f</span> <span class="o">=</span> <span class="n">f</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">norm</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">f</span> <span class="o">=</span> <span class="n">f</span> <span class="o">+</span> <span class="n">weights</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">norm</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">f</span> <span class="o">/</span> <span class="n">nb</span><span class="p">)</span>
+
+    <span class="n">t</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">fmin</span><span class="p">(</span><span class="n">func</span><span class="o">=</span><span class="n">obj_function</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">t</span></div>
+
+
+<div class="viewcode-block" id="LineIntersection">
+<a class="viewcode-back" href="../../../api/generated/biv_lite.meshing.utils.html#biv_lite.meshing.utils.LineIntersection">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">LineIntersection</span><span class="p">(</span><span class="n">ImagePositionPatient</span><span class="p">,</span> <span class="n">ImageOrientationPatient</span><span class="p">,</span> <span class="n">P0</span><span class="p">,</span> <span class="n">P1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Find the intersection between line P0-P1 with the MRI image.</span>
+<span class="sd">        Input:  </span>
+<span class="sd">            P0 and P1 are both single vector of 3D coordinate points.</span>
+<span class="sd">        Output: </span>
+<span class="sd">            P is the intersection point (if any, see below) on the image plane.</span>
+<span class="sd">            P in 3D coordinate. Use M.PatientToImage for converting it into 2D coordinate.</span>
+<span class="sd">                </span>
+<span class="sd">        P will return empty if M is empty.</span>
+<span class="sd">        P will also return empty if P0-P1 line is parallel with the image plane M.</span>
+<span class="sd">        Adpted from Avan Suinesiaputra</span>
+<span class="sd">    """</span>
+    <span class="c1"># LDT (3/11/21): this is faster</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+             <span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+             <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+
+        <span class="k">return</span> <span class="n">c</span>
+
+    <span class="n">normal</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">ImageOrientationPatient</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">ImageOrientationPatient</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">])</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">P1</span> <span class="o">-</span> <span class="n">P0</span>
+    <span class="n">nu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+    <span class="c1"># nu = sum(map(mul, normal, u))</span>
+
+    <span class="k">if</span> <span class="n">nu</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>  <span class="c1"># orthogonal vectors u belongs to the plane</span>
+        <span class="k">return</span> <span class="n">P0</span>
+
+    <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">normal</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="p">(</span><span class="n">ImagePositionPatient</span> <span class="o">-</span> <span class="n">P0</span><span class="p">)))</span> <span class="o">/</span> <span class="n">nu</span>
+    <span class="c1"># s = sum(map(mul, np.array(normal).T, (ImagePositionPatient - P0)))/ nu</span>
+
+    <span class="n">P</span> <span class="o">=</span> <span class="n">P0</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">u</span>
+
+    <span class="k">return</span> <span class="n">P</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

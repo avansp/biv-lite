@@ -1,0 +1,13 @@
+biv\_lite.meshing.Slice
+=======================
+
+.. automodule:: biv_lite.meshing.Slice
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Point
+      Slice
+   

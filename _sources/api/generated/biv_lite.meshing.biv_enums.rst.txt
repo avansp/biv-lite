@@ -1,0 +1,14 @@
+biv\_lite.meshing.biv\_enums
+============================
+
+.. automodule:: biv_lite.meshing.biv_enums
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Components
+      ContourType
+      Surface
+   
