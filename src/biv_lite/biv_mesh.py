@@ -2,41 +2,11 @@ from biv_lite.meshing.mesh import Mesh
 import numpy as np
 import inspect
 from pathlib import Path
-from enum import IntEnum
 import scipy
 from biv_lite.meshing.utils import flip_elements
-from typing import List
 import polars as pl
+from biv_lite.meshing.biv_enums import Surface, Components
 
-
-# component list
-class Components(IntEnum):
-    AORTA_VALVE = 0
-    AORTA_VALVE_CUT = 1
-    LV_ENDOCARDIAL = 2
-    LV_EPICARDIAL = 3
-    MITRAL_VALVE = 4
-    MITRAL_VALVE_CUT = 5
-    PULMONARY_VALVE = 6
-    PULMONARY_VALVE_CUT = 7
-    RV_EPICARDIAL = 8
-    RV_FREEWALL = 9
-    RV_SEPTUM = 10
-    TRICUSPID_VALVE = 11
-    TRICUSPID_VALVE_CUT = 12
-    THRU_WALL = 13
-
-class Surface(IntEnum):
-    LV_ENDOCARDIAL = 0  # LV_ENDOCARDIAL,
-    RV_SEPTUM = 1  # RV septum,
-    RV_FREEWALL = 2  # RV free wall,
-    EPICARDIAL = 3  # epicardium,
-    MITRAL_VALVE = 4  # mitral valve,
-    AORTA_VALVE = 5  # aorta,
-    TRICUSPID_VALVE = 6  # tricuspid,
-    PULMONARY_VALVE = 7  # pulmonary valve,
-    RV_INSERT = 8  # RV insert.
-    APEX = 9
 
 # surface start & end indices
 SURFACE_START_END = {
@@ -95,15 +65,16 @@ class BivMesh(Mesh):
         self.frame_num = -1
 
         # load the Biventricular template model
-        self.subdiv_matrix, vertices, elements, materials = self.load_template_model(self.model_folder)
+        self.subdiv_matrix, vertices, elements, materials, faces = self.load_template_model(self.model_folder)
 
         # load longitudinal & circumferential strain points
         self.ls_points = pl.read_csv(self.model_folder / 'ls_points.txt', separator='\t')
         self.cs_points = pl.read_csv(self.model_folder / 'cs_points.txt', separator='\t')
 
         # create the model
+        self.faces = faces # faces are only the outer surfaces
         self.set_nodes(vertices)
-        self.set_elements(elements)
+        self.set_elements(elements) # elements = faces + thru_wall
         self.set_materials(materials[:, 0], materials[:, 1])
 
     def __repr__(self) -> str:
@@ -114,7 +85,7 @@ class BivMesh(Mesh):
             f"Label: {self.label}",
             f"Control points: {self.control_points.shape}, dtype: {self.control_points.dtype}",
             f"Vertices: {self.nodes.shape}, dtype: {self.nodes.dtype}",
-            f"Faces: {self.elements.shape}, dtype: {self.elements.dtype}",
+            f"Faces: {self.faces.shape}, dtype: {self.faces.dtype}",
             f"Components: {', '.join([dir(Components)[int(i)] for i in np.unique(self.materials)])}"
         ])
 
@@ -189,7 +160,7 @@ class BivMesh(Mesh):
         elements = np.concatenate((faces.astype(int), et_thru_wall))
         materials = np.concatenate((materials.T, new_elem_mat), axis=1).T.astype(int)
 
-        return subdivision_matrix, vertices, elements, materials
+        return subdivision_matrix, vertices, elements, materials, faces
 
     @classmethod
     def from_fitted_model(cls, model_file: str | Path, **kwargs) -> 'BivMesh':
@@ -219,7 +190,7 @@ class BivMesh(Mesh):
         assert len(frame_num) == 1, f"Expected a single frame number in {model_file}, but found multiple: {frame_num}"
 
         biv = BivMesh(control_points, **kwargs)
-        biv.frame_num = frame_num
+        biv.frame_num = int(frame_num[0].item())
 
         return biv
 
@@ -464,7 +435,7 @@ class BivMesh(Mesh):
 
         return np.linalg.norm(vertices[1:, ] - vertices[:-1, ], axis=1).sum().item()
 
-    def to_obj(self, output_filename: Path, components: List[IntEnum] = None):
+    def to_obj(self, output_filename: Path, components: Components = None):
         """
         Export the BiVMesh object to a Wavefront OBJ file format.
         This method writes the mesh geometry and material assignments to a .obj file,

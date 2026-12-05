@@ -80,12 +80,14 @@ class BivFrames(Sequence):
         # read all biv_meshes first before sorting, because we need to get the frame number from the file content
         tmp_bivs = dict()
         for input_file in list(Path(folder).glob(pattern)):
-            b, frame_num = BivMesh.from_fitted_model(input_file)
-            if b.is_empty() or frame_num<0:
+            b = BivMesh.from_fitted_model(input_file)
+            if b.is_empty():
                 continue
 
-            b.name = f"frame_{frame_num}"
-            tmp_bivs[frame_num] = b
+            assert b.frame_num >=0, f"Error reading the fitted model for {input_file}, frame number is {b.frame_num}."
+
+            b.name = f"frame_{b.frame_num}"
+            tmp_bivs[b.frame_num] = b
 
         if len(tmp_bivs) == 0:
             return BivFrames([])
