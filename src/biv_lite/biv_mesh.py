@@ -2,30 +2,23 @@ from biv_lite.meshing.mesh import Mesh
 import numpy as np
 import inspect
 from pathlib import Path
-from enum import IntEnum
 import scipy
 from biv_lite.meshing.utils import flip_elements
-from typing import List
 import polars as pl
+from biv_lite.meshing.biv_enums import Surface, Components
 
 
-# component list
-class Components(IntEnum):
-    AORTA_VALVE = 0
-    AORTA_VALVE_CUT = 1
-    LV_ENDOCARDIAL = 2
-    LV_EPICARDIAL = 3
-    MITRAL_VALVE = 4
-    MITRAL_VALVE_CUT = 5
-    PULMONARY_VALVE = 6
-    PULMONARY_VALVE_CUT = 7
-    RV_EPICARDIAL = 8
-    RV_FREEWALL = 9
-    RV_SEPTUM = 10
-    TRICUSPID_VALVE = 11
-    TRICUSPID_VALVE_CUT = 12
-    THRU_WALL = 13
-
+# surface start & end indices
+SURFACE_START_END = {
+    Surface.LV_ENDOCARDIAL: [0, 3071],
+    Surface.RV_SEPTUM: [3072, 4479],
+    Surface.RV_FREEWALL: [4480, 6751],
+    Surface.EPICARDIAL: [6752, 11615],
+    Surface.MITRAL_VALVE: [11616, 11663],
+    Surface.AORTA_VALVE: [11664, 11687],
+    Surface.TRICUSPID_VALVE: [11688, 11727],
+    Surface.PULMONARY_VALVE: [11728, 11759]
+}
 
 class BivMesh(Mesh):
     """Handle biventricular cardiac mesh models.
@@ -68,16 +61,20 @@ class BivMesh(Mesh):
         self.model_folder = model_folder
         assert self.model_folder.is_dir(), f"{self.model_folder} does not exist"
 
+        # frame number is an extra attribute; can be set anytime
+        self.frame_num = -1
+
         # load the Biventricular template model
-        self.subdiv_matrix, vertices, elements, materials = self.load_template_model(self.model_folder)
+        self.subdiv_matrix, vertices, elements, materials, faces = self.load_template_model(self.model_folder)
 
         # load longitudinal & circumferential strain points
         self.ls_points = pl.read_csv(self.model_folder / 'ls_points.txt', separator='\t')
         self.cs_points = pl.read_csv(self.model_folder / 'cs_points.txt', separator='\t')
 
         # create the model
+        self.faces = faces # faces are only the outer surfaces
         self.set_nodes(vertices)
-        self.set_elements(elements)
+        self.set_elements(elements) # elements = faces + thru_wall
         self.set_materials(materials[:, 0], materials[:, 1])
 
     def __repr__(self) -> str:
@@ -88,7 +85,7 @@ class BivMesh(Mesh):
             f"Label: {self.label}",
             f"Control points: {self.control_points.shape}, dtype: {self.control_points.dtype}",
             f"Vertices: {self.nodes.shape}, dtype: {self.nodes.dtype}",
-            f"Faces: {self.elements.shape}, dtype: {self.elements.dtype}",
+            f"Faces: {self.faces.shape}, dtype: {self.faces.dtype}",
             f"Components: {', '.join([dir(Components)[int(i)] for i in np.unique(self.materials)])}"
         ])
 
@@ -163,7 +160,7 @@ class BivMesh(Mesh):
         elements = np.concatenate((faces.astype(int), et_thru_wall))
         materials = np.concatenate((materials.T, new_elem_mat), axis=1).T.astype(int)
 
-        return subdivision_matrix, vertices, elements, materials
+        return subdivision_matrix, vertices, elements, materials, faces
 
     @classmethod
     def from_fitted_model(cls, model_file: str | Path, **kwargs) -> 'BivMesh':
@@ -171,6 +168,9 @@ class BivMesh(Mesh):
 
         Loads control points from a comma-separated file (3 columns: x, y, z)
         and initializes a BivMesh object.
+
+        The last column is a frame number, which is ignored when creating the BivMesh, 
+        but can be used to identify the frame number in a BivFrames object.
 
         Args:
             model_file: Path to the fitted model file (see example in tests/fitted_model.txt).
@@ -180,17 +180,30 @@ class BivMesh(Mesh):
             A new BivMesh instance initialized with loaded control points.
         """
         # read the control points
-        control_points = np.loadtxt(model_file, delimiter=',',skiprows=1, usecols=[0,1,2]).astype(float)
+        pts = np.loadtxt(model_file, delimiter=',',skiprows=1, usecols=[0,1,2,3]).astype(float)
+        if pts.shape != (388, 4):
+            return BivMesh(control_points=np.zeros((0, 3)))
 
-        return BivMesh(control_points, **kwargs)
+        control_points = pts[:,:3]
+        
+        frame_num = np.unique(pts[:,3])  # get the frame number from the last column
+        assert len(frame_num) == 1, f"Expected a single frame number in {model_file}, but found multiple: {frame_num}"
 
-    def to_fitted_model(self, model_file: str | Path, frame_num: int) -> None:
+        biv = BivMesh(control_points, **kwargs)
+        biv.frame_num = int(frame_num[0].item())
+
+        return biv
+
+    def to_fitted_model(self, model_file: str | Path, frame_num: int = None) -> None:
         """Write model control points to a fitted model file.
 
         Args:
             model_file: Output file path for the fitted model.
             frame_num: Frame number to write in the output file.
         """
+        if not frame_num:
+            frame_num = self.frame_num
+
         np.savetxt(
             model_file,
             np.c_[self.control_points, frame_num * np.ones(self.control_points.shape[0])],
@@ -422,7 +435,7 @@ class BivMesh(Mesh):
 
         return np.linalg.norm(vertices[1:, ] - vertices[:-1, ], axis=1).sum().item()
 
-    def to_obj(self, output_filename: Path, components: List[IntEnum] = None):
+    def to_obj(self, output_filename: Path, components: Components = None):
         """
         Export the BiVMesh object to a Wavefront OBJ file format.
         This method writes the mesh geometry and material assignments to a .obj file,

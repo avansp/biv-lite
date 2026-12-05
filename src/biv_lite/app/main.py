@@ -3,7 +3,20 @@ from pathlib import Path
 from loguru import logger
 from biv_lite.biv_mesh import BivMesh
 import rich
-from biv_lite.app import app
+from biv_lite.app import (
+    plots,
+    measures,
+    ui
+)
+
+
+app = typer.Typer(add_completion=False,
+                  help="Simple tools to load, visualise, and temporal filter biventricular models.")
+
+app.add_typer(plots.app, name="plot")
+app.command(name="volumes")(measures.compute_volume)
+app.command(name="ui")(ui.start_ui)
+
 
 @app.command(name="load")
 def load_model(input_model: Path = typer.Argument(..., exists=True, file_okay=True, dir_okay=False,

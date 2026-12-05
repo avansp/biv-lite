@@ -7,7 +7,6 @@ from typing import Dict
 
 app = typer.Typer(add_completion=False)
 
-
 @app.command(name="volumes")
 def compute_volume(
         input_model: Path = typer.Argument(..., exists=True, file_okay=True, dir_okay=False,
@@ -44,12 +43,3 @@ def compute_volume(
         rich.print(vol_mass)
 
     return vol_mass
-
-@app.command(name="strains")
-def compute_strain():
-    """
-    Compute and print myocardial strains
-
-    Source: biv-me compute_global_longitudinal_strain.py file.
-    """
-

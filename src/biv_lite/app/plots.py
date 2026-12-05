@@ -4,9 +4,11 @@ from pathlib import Path
 import pyvista as pv
 from biv_lite import BivMesh
 from biv_lite.meshing.vis import to_pyvista_faces, plot_biv_mesh
+from biv_lite.app import html 
 
 
 app = typer.Typer(help="Plot commands")
+app.command(name="html")(html.generate_html_from_fitted_model)
 
 @app.command(name="points")
 def plot_points(input_file: Path = typer.Argument(..., exists=True, file_okay=True, dir_okay=False,

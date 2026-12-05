@@ -1,6 +1,23 @@
 from biv_lite import BivFrames
 
 
+def test_bivframes_from_folder(sample_folder_complete):
+    biv = BivFrames.from_folder(sample_folder_complete)
+    assert len(biv) == 10
+    assert all([not b.is_empty() for b in biv])
+
+    # test with max_frames parameter
+    biv_max = BivFrames.from_folder(sample_folder_complete, max_frames=15)
+    for frame in range(10, 15):
+        assert biv_max[frame].is_empty()
+
+def test_bivframes_incomplete_folder(sample_folder_incomplete):
+    biv = BivFrames.from_folder(sample_folder_incomplete)
+    assert len(biv) == 10
+    assert biv[3].is_empty()
+    assert biv[7].is_empty()
+
+
 def test_bivframes_empty_frames(sample_biv: BivFrames):
     n = len(sample_biv)
 
